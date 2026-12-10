@@ -1,0 +1,138 @@
+[body]
+mass = 44000
+chassis_half = [1.72, 0.55, 4.90]
+mesh_offset = [0.0, -2.1621, -1.1159]
+cab_half = [0.84, 0.68, 1.12]
+cab_offset = [2.37, 2.9579, 2.1041]
+cab_seat = [2.36, 2.6779, 1.8241]
+# Low, forward-biased CoM (ahead of midpoint -1.2m) plants front axle firmly with zero wheelies
+center_of_mass = [0.0, -0.75, 0.85]
+color = [0.91, 0.70, 0.13]
+trim = [0.10, 0.10, 0.11]
+
+[wheels]
+front_axle_z = 1.8645
+mid_axle_z = -3.6046
+rear_axle_z = -4.2323
+axle_y = -0.3047
+track = 5.7641
+radius = 1.7576
+width = 1.0322
+tandem_width = 2.0923
+tandem_track = 5.3712
+lift_height = 0.0
+lift_rate = 0.25
+mass = 1600
+suspension_min = 0.03
+suspension_max = 0.13
+suspension_freq = 3.6
+suspension_damping = 0.95
+tyre_freq = 5.5
+friction = 2.15
+wear = 4
+tyre_pressure = 850
+color = [0.11, 0.12, 0.13]
+
+[drive]
+# High-torque 4x4 mining drive for steep quarry ramps & full payload traction without wheelies
+engine_torque = 7200
+engine_min_rpm = 650
+engine_max_rpm = 2100
+start_s = 1.4
+flood_center = [0.0, -0.279, 3.4872]
+flood_half = [1.1857, 0.6974, 0.9067]
+gear_ratios = [5.4, 3.8, 2.7, 1.9, 1.4, 1.0, 0.78]
+reverse_ratios = [-5.4]
+differential_ratio = 11.5
+four_wheel_drive = true
+axles = 3
+limited_slip = 3.0
+steer_max_deg = 34
+steer_rate = 0.90
+brake_torque = 110000
+max_speed = 18.0
+engine_inertia = 8.5
+ranges = [0.35, 0.65, 1.0]
+range_start = 2
+range_box = true
+
+[[recovery]]
+side = "front"
+at = [1.5344, -0.9067, 5.1611]
+
+[[recovery]]
+side = "front"
+at = [-1.5344, -0.9067, 5.1611]
+
+[[recovery]]
+side = "rear"
+at = [1.1159, -0.558, -5.5796]
+
+[[recovery]]
+side = "rear"
+at = [-1.1159, -0.558, -5.5796]
+
+[soil]
+rolling_resistance = 0.012
+compact_depth = 0.75
+
+[arm]
+tip_pivot = [0.0, 0.7951, -5.8027]
+leg_pivot = [0.0, 0.9067, -3.7662]
+lock_at = [0.0, 1.3, -3.278]
+lock_lift = 0.1395
+extend = 1.6739
+tip_max_deg = 52
+swing_max_deg = 140
+tip_mass = 2000
+leg_mass = 1500
+slide_mass = 1100
+ram_base = [1.44, -1.4421, -1.1659]
+ram_pin = [1.44, -0.1688, 0.0528]
+ram_force = 22000000
+swing_lever = 1.6
+tip_lever = 2.6
+swing_rate = 0.25
+tip_rate = 0.28
+slide_force = 1200000
+slide_rate = 0.4
+ram_damping = 4.5
+sharpness = 0.18
+hook_point = [0.0, 2.3016, 4.3242]
+hook_inner = 0.14
+hook_outer = 0.42
+hook_half_width = 0.16
+mouth_from_deg = -35
+mouth_to_deg = 49
+latch_open_deg = 120
+# Invisible physics cradle supporting tipper rails flush at y_body=1.245 (0mm drop!) + hook throat around bar (visually 0 tris!)
+tip_boxes = [
+  { center = [ 1.05, 0.225, 2.80], half = [0.16, 0.225, 1.65] },
+  { center = [-1.05, 0.225, 2.80], half = [0.16, 0.225, 1.65] },
+  { center = [ 0.00, 0.30,  4.45], half = [0.95, 0.14,  0.22] },
+]
+leg_boxes = [
+  { center = [0.0, 0.05, 1.40], half = [0.16, 0.14, 1.30] },
+]
+slide_boxes = [
+  { center = [0.0, 0.10, 2.60], half = [0.12, 0.12, 1.60] },
+  { center = [0.0, 1.15, 4.34], half = [0.10, 1.05, 0.16] },
+]
+
+[plow]
+mount = [0.0, -2.1621, 5.2309]
+reach = 0.4
+facing_deg = 15
+
+[implements]
+ask_reach = 6.0
+keep_reach = 12.0
+
+[wipers]
+sweep_deg = 115
+period_s = 1.4
+
+[mesh]
+file = "hooklift_c777.mesh"
+inside = ["cab_", "hh_"]
+lit = ["hh_needle", "cab_needle"]

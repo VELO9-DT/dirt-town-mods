@@ -1,0 +1,32 @@
+name = "CAT 777D Haul Truck"
+version = "1.2"
+author = "Antigravity"
+description = "Caterpillar 777D Giant Quarry Haul Truck (14.0m long, 100-ton class) with full 56-deg BED dump and planted suspension."
+loader = "2.0"
+enabled = true
+needs = ["machines/hooklift_c777.mesh", "machines/tipper_c777.mesh"]
+
+[[catalog]]
+name = "hooklift_c777"
+display = "CAT 777D Haul Truck"
+class = "hooklift"
+kind = "c777"
+type = "machine"
+price = 620000
+tagline = "100-ton quarry rigid haul truck (14m / 7m tall, direct BED dump)."
+voice = "hauler"
+voice_turbo = 1.8
+voice_gain = 1.25
+voice_spool = 1.2
+carried = "tipper"
+dump_only = true
+anti_tip = true
+
+[[catalog]]
+name = "tipper_c777"
+display = "CAT 777D Dump Body"
+type = "attachment"
+loose_box = true
+box_prefix = "c777box_"
+price = 85000
+tagline = "Oversized dual-slope off-highway rock dump body for the CAT 777D."
